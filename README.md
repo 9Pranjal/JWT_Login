@@ -1,88 +1,46 @@
-# JWT Login + Profile API
 
-## Requirements
-- Node.js LTS
-- MongoDB local server or MongoDB Atlas
-- VS Code and Postman
+# JWT Login & Profile API
 
-## Setup
-1. Extract the ZIP and open the `jwt-lab` folder in VS Code.
-2. Open the VS Code terminal in this folder.
-3. Run `npm install`.
-4. Create `.env` by copying `.env.example`:
-   - PowerShell: `Copy-Item .env.example .env`
-5. Edit `.env`. For local MongoDB, use `mongodb://127.0.0.1:27017/jwt_lab`. For Atlas, replace `MONGO_URI` with your Atlas connection string.
-6. Replace `JWT_SECRET` with a long random secret. Never share `.env`.
-7. Run `npm run dev`.
-8. Wait for `MongoDB connected successfully.` and `Server running at http://localhost:5000`.
+## 1. Project Overview
+A full-stack authentication application using React.js, Node.js, Express.js, MongoDB and JWT.
 
-## Postman tests
-Base URL: `http://localhost:5000`
+## 2. Technologies Used
+- React.js and Tailwind CSS
+- Node.js and Express.js
+- MongoDB Atlas and Mongoose
+- JWT and bcryptjs
+- Postman
 
-### Register
-POST `/api/auth/register`
-Body > raw > JSON:
-```json
-{
-  "name": "Practical Student",
-  "email": "student@example.com",
-  "password": "pass123"
-}
-```
-Expected: 201 Created. Use a new email if registering again.
+## 3. Website Screenshots
 
-### Login
-POST `/api/auth/login`
-Body > raw > JSON:
-```json
-{
-  "email": "student@example.com",
-  "password": "pass123"
-}
-```
-Expected: 200 OK and a JWT token. Copy the token privately.
+### 3.1 Login Page
+![Login Page](screenshots/01-login-page.png)
 
-### Profile
-GET `/api/auth/profile`
-Authorization > Bearer Token > paste the token from login.
-Expected: 200 OK with profile data.
+### 3.2 User Dashboard
+![Dashboard](screenshots/02-user-dashboard.png)
 
-Remove the token and send again to test protection. Expected: 401 Unauthorized.
+### 3.3 Logout Functionality
+![Logout](screenshots/03-logout.png)
 
-## API table
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | /api/auth/register | Register and hash password |
-| POST | /api/auth/login | Verify password and create JWT |
-| GET | /api/auth/profile | Protected user profile |
+### 3.4 Invalid Login
+![Invalid Login](screenshots/04-invalid-login.png)
 
-## Logout note
-JWT is stateless in this basic practical. Client-side logout removes the token from the client, but the token remains valid until expiry. Immediate server-side invalidation requires a token blacklist or token-version mechanism.
+## 4. API Testing Using Postman
 
+### 4.1 User Registration API
+**POST** `/api/auth/register` — 201 Created
 
-## Frontend website (React + Tailwind CSS)
+![Registration API](screenshots/05-user-registration.png)
 
-The `client` folder contains the login, registration, and protected profile UI.
+### 4.2 User Login API
+**POST** `/api/auth/login` — 200 OK
 
-### Run the complete project
+![Login API](screenshots/06-user-login.png)
 
-Keep the backend terminal running, then open a second terminal:
+### 4.3 Protected Profile API
+**GET** `/api/auth/profile` — 200 OK
 
-**Terminal 1 — backend (project root):**
-```powershell
-npm install
-npm run dev
-```
+![Profile API](screenshots/07-protected-profile.png)
 
-**Terminal 2 — frontend:**
-```powershell
-cd client
-npm install
-npm run dev
-```
-
-Open `http://localhost:5173` in your browser.
-
-The frontend calls the existing API at `http://localhost:5000`. Registration creates a MongoDB user, login receives and stores a JWT token in browser local storage, and the profile screen sends that token as a Bearer token. Logging out removes the token from the browser.
-
-If you already have a working `.env` file in the project root, keep it. Do not replace it with `.env.example`.
+## 5. Conclusion
+Successfully implemented user registration, password hashing, JWT authentication and protected profile access with a React frontend.
